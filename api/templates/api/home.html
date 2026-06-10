@@ -1,0 +1,58 @@
+{% extends 'api/base.html' %}
+
+{% block title %}Timothy — Django Backend Developer{% endblock %}
+{% block nav_home %}active{% endblock %}
+
+{% block content %}
+
+<section class="hero text-center">
+    <!-- Animated background orb -->
+    <div class="hero-orb-cyan"></div>
+
+    <div class="container">
+        <div class="hero-badge">
+            <span class="dot"></span>
+            Available for work
+        </div>
+
+        <h1>Hi, I'm Timothy</h1>
+
+        <p class="lead">
+            A passionate <strong>Django Backend Developer</strong> building scalable web applications
+            with clean code and modern architecture.
+            Mission-driven Junior Software Engineer with a Bachelor of Science in Computer Technology. Transform
+healthcare operations by leveraging strong foundations in SQL, JavaScript, and RESTful APIs to develop
+
+innovative business logic and process automation tools. Proactive community leader with experience in full-
+cycle software development workflows and a commitment to integrating Generative AI, Azure, and SRE
+
+principles into modern application architectures.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'projects' %}" class="btn btn-primary btn-lg">
+                <i class="bi bi-grid me-2"></i>View Projects
+            </a>
+            <a href="{% url 'message' %}" class="btn btn-outline-accent btn-lg">
+                <i class="bi bi-envelope me-2"></i>Get In Touch
+            </a>
+        </div>
+
+        <div class="hero-stats">
+            <div class="hero-stat">
+                <span class="number">5+</span>
+                <span class="label">Projects</span>
+            </div>
+            <div class="hero-stat">
+                <span class="number">2+</span>
+                <span class="label">Years Exp</span>
+            </div>
+            <div class="hero-stat">
+                <span class="number">100%</span>
+                <span class="label">Passion</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

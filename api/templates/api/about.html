@@ -1,0 +1,89 @@
+{% extends 'api/base.html' %}
+
+{% block title %}About — Timothy{% endblock %}
+{% block nav_about %}active{% endblock %}
+
+{% block content %}
+
+<section class="about-section">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="section-title">About Me</h1>
+            <p class="section-subtitle">Get to know more about who I am, my skills, and what drives me as a developer.</p>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="about-content animate-on-scroll">
+            {% if profile %}
+            <div class="row align-items-center g-5">
+                <div class="col-lg-4 text-center">
+                    {% if profile.profile_image %}
+                    <div class="profile-image-wrapper">
+                        <img src="{{ profile.profile_image.url }}"
+                             alt="{{ profile.name }}"
+                             class="profile-image">
+                    </div>
+                    {% else %}
+                    <div class="profile-image-wrapper">
+                        <div class="profile-placeholder">
+                            {{ profile.name|first }}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="col-lg-8">
+                    <h2 class="about-name">{{ profile.name }}</h2>
+                    <p class="about-bio">{{ profile.about_me }}</p>
+
+                    {% if skills_list %}
+                    <h4 class="about-heading">
+                        <i class="bi bi-lightning-charge-fill" style="color: var(--accent);"></i>
+                        Skills & Technologies
+                    </h4>
+                    <div class="stagger-children">
+                        {% for skill in skills_list %}
+                        <span class="skill-badge">
+                            <i class="bi bi-check-circle-fill" style="font-size: 0.7rem;"></i>
+                            {{ skill }}
+                        </span>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    {% if profile.education %}
+                    <div class="profile-detail" style="margin-top: 2rem;">
+                        <div class="detail-icon">
+                            <i class="bi bi-mortarboard-fill" style="color: var(--accent);"></i>
+                        </div>
+                        <strong>Education</strong>
+                        <span>{{ profile.education }}</span>
+                    </div>
+                    {% endif %}
+
+                    {% if profile.experience %}
+                    <div class="profile-detail">
+                        <div class="detail-icon">
+                            <i class="bi bi-briefcase-fill" style="color: var(--accent);"></i>
+                        </div>
+                        <strong>Experience</strong>
+                        <span>{{ profile.experience }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">
+                    <i class="bi bi-person-circle"></i>
+                </div>
+                <h3>About section coming soon</h3>
+                <p>Add your profile from the admin panel to populate this page.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

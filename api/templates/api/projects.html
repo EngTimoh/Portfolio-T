@@ -1,0 +1,62 @@
+{% extends 'api/base.html' %}
+
+{% block title %}Projects — Timothy{% endblock %}
+{% block nav_projects %}active{% endblock %}
+
+{% block content %}
+
+<section class="section">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="section-title">My Projects</h1>
+            <p class="section-subtitle">A showcase of the applications and systems I've designed, built, and shipped.</p>
+            <div class="section-divider"></div>
+        </div>
+
+        {% if projects %}
+        <div class="row g-4 stagger-children">
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card-custom animate-on-scroll">
+                    {% if project.project_image %}
+                    <div class="card-img-wrapper">
+                        <img src="{{ project.project_image.url }}"
+                             alt="{{ project.project_name }}"
+                             loading="lazy">
+                    </div>
+                    {% else %}
+                    <div class="card-img-wrapper" style="background: var(--gradient-1); height: 230px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-folder-fill" style="font-size: 3rem; color: rgba(255,255,255,0.6);"></i>
+                    </div>
+                    {% endif %}
+
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="bi bi-folder2-open me-1" style="color: var(--accent);"></i>
+                            {{ project.project_name }}
+                        </h5>
+                        <p class="card-text">{{ project.project_description|truncatewords:30 }}</p>
+                        <span class="card-tag"><i class="bi bi-code-slash me-1"></i>Django</span>
+                        <span class="card-tag"><i class="bi bi-globe me-1"></i>Web App</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">
+                <i class="bi bi-grid"></i>
+            </div>
+            <h3>No projects yet</h3>
+            <p>Projects will appear here once added through the admin panel.</p>
+            <a href="{% url 'message' %}" class="btn btn-primary mt-3">
+                <i class="bi bi-envelope me-2"></i>Work With Me
+            </a>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends 'api/base.html' %}
+
+{% block title %}Profile — Timothy{% endblock %}
+{% block nav_profile %}active{% endblock %}
+
+{% block content %}
+
+<section class="profile-section">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="section-title">My Profile</h1>
+            <p class="section-subtitle">A closer look at who I am and how to connect with me across the web.</p>
+            <div class="section-divider"></div>
+        </div>
+
+        {% if profile %}
+        <div class="profile-card animate-on-scroll">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-4 text-center">
+                    <div class="profile-image-wrapper">
+                        {% if profile.profile_image %}
+                        <img src="{{ profile.profile_image.url }}"
+                             alt="{{ profile.name }}"
+                             class="profile-image">
+                        {% else %}
+                        <div class="profile-placeholder">
+                            {{ profile.name|first }}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="profile-info">
+                        <h2>{{ profile.name }}</h2>
+                        <span class="role-badge">
+                            <i class="bi bi-code-slash"></i>
+                            Django Backend Developer
+                        </span>
+                        <p>{{ profile.about_me }}</p>
+
+                        <div class="mt-4">
+                            {% if profile.experience %}
+                            <div class="profile-detail">
+                                <div class="detail-icon">
+                                    <i class="bi bi-briefcase-fill" style="color: var(--accent);"></i>
+                                </div>
+                                <strong>Experience</strong>
+                                <span>{{ profile.experience }}</span>
+                            </div>
+                            {% endif %}
+
+                            {% if profile.education %}
+                            <div class="profile-detail">
+                                <div class="detail-icon">
+                                    <i class="bi bi-mortarboard-fill" style="color: var(--pink);"></i>
+                                </div>
+                                <strong>Education</strong>
+                                <span>{{ profile.education }}</span>
+                            </div>
+                            {% endif %}
+
+                            {% if profile.skills %}
+                            <div class="profile-detail">
+                                <div class="detail-icon">
+                                    <i class="bi bi-lightning-charge-fill" style="color: var(--cyan);"></i>
+                                </div>
+                                <strong>Skills</strong>
+                                <span>{{ profile.skills }}</span>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="social-links">
+                            {% if profile.github %}
+                            <a href="{{ profile.github_url }}" class="social-link" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-github"></i> GitHub
+                            </a>
+                            {% endif %}
+
+                            {% if profile.linkedin %}
+                            <a href="{{ profile.linkedin_url }}" class="social-link" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-linkedin"></i> LinkedIn
+                            </a>
+                            {% endif %}
+
+                            {% if profile.twitter %}
+                            <a href="{{ profile.twitter_url }}" class="social-link" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-twitter-x"></i> Twitter
+                            </a>
+                            {% endif %}
+
+                            {% if profile.instagram %}
+                            <a href="{{ profile.instagram_url }}" class="social-link" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-instagram"></i> Instagram
+                            </a>
+                            {% endif %}
+
+                            {% if profile.facebook %}
+                            <a href="{{ profile.facebook_url }}" class="social-link" target="_blank" rel="noopener noreferrer">
+                                <i class="bi bi-facebook"></i> Facebook
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {% else %}
+        <div class="empty-state">
+            <div class="empty-state-icon">
+                <i class="bi bi-person-badge"></i>
+            </div>
+            <h3>Profile not set up yet</h3>
+            <p>Add your profile from the admin panel to see your information here.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+{% endblock %}
